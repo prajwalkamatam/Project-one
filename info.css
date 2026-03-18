@@ -1,0 +1,116 @@
+/* Minimal CSS */
+body {
+    font-family: sans-serif;
+    line-height: 1.5;
+    color: #333;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+}
+
+header {
+    text-align: center;
+    border-bottom: 2px solid #c41230;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #c41230;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: #000;
+}
+
+.bike-item {
+    margin-bottom: 50px;
+}
+
+.bike-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.bike-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bike-name h3,
+.bike-name p {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.price {
+    color: #c41230;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+td {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.label {
+    font-weight: bold;
+    width: 30%;
+    color: #666;
+}
+
+.note {
+    font-size: 0.8rem;
+    color: #888;
+    text-align: center;
+}
+
+.comparison-title {
+    text-align: center;
+    color: #c41230;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.comparison-table th {
+    background-color: #c41230;
+    color: white;
+    font-weight: bold;
+}
+
+.comparison-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}

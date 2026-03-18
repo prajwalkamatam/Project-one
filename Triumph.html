@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triumph Motorcycles | Showroom</title>
+    <style>
+        /* CSS STYLES - Focused on Clean Layout */
+        :root {
+            --primary-red: #c41230;
+            --dark-bg: #0f0f0f;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f8f8;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Fixed Navigation */
+        header {
+            background-color: #000;
+            color: var(--white);
+            padding: 1rem 10%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-red);
+        }
+
+        /* Hero Banner */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url('https://images.unsplash.com/photo-1558981403-c5f91cbba527?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            max-width: 700px;
+        }
+
+        .btn-main {
+            padding: 0.8rem 2rem;
+            background-color: var(--primary-red);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        /* Content Sections */
+        .container {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 0 20px;
+        }
+
+        .about-section {
+            background: var(--white);
+            padding: 3rem;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-intro {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-intro h2 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .section-intro hr {
+            width: 60px;
+            height: 4px;
+            background: var(--primary-red);
+            border: none;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #444;
+            text-align: justify;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .about-feature h3 {
+            color: var(--primary-red);
+            text-transform: uppercase;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-feature p {
+            font-size: 0.95rem;
+            text-align: left;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--white);
+            padding: 3rem;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-top: 2rem;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .info-item h4 {
+            color: var(--primary-red);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+        
+        .info-item p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            padding: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
+        }
+
+        .btn-submit {
+            padding: 1rem;
+            background-color: var(--primary-red);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 1rem;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #a00e26;
+        }
+
+        /* Simple Footer */
+        footer {
+            background: #111;
+            color: #999;
+            padding: 3rem 10%;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        /* Basic Mobile Response */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-section {
+                padding: 1.5rem;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Triumph</div>
+        <nav>
+            <ul>
+                <li><a href="info.html" target="_blank">Models</a></li>
+                <li><a href="#showroom">Showroom</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>For The Ride</h1>
+        <p>British design, legendary performance, and pure spirit since 1902.</p>
+        <a href="info.html" target="_blank" class="btn-main">Explore Models</a>
+    </section>
+
+    <main class="container">
+        <article class="about-section">
+            <div class="section-intro">
+                <h2>Our Heritage</h2>
+                <hr>
+            </div>
+
+            <div class="about-content">
+                <p>
+                    Established in 1902, Triumph Motorcycles has always been driven by a passion for engineering
+                    excellence and a commitment to British design. For over a century, we have created iconic
+                    motorcycles that have defined generations and captured the hearts of riders across the globe.
+                </p>
+                <p>
+                    From the legendary Bonneville that became the original "Superbike" in the 1960s to the modern,
+                    high-performance Rocket 3 and Tiger adventure series, every Triumph is built with a unique character
+                    and a distinctive soundtrack.
+                </p>
+                <p>
+                    Our philosophy is simple: we build motorcycles that we want to ride. This means every detail, from
+                    the curve of the fuel tank to the response of the throttle, is crafted to provide a perfect balance
+                    of power, handling, and style.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-feature">
+                    <h3>Engineering Excellence</h3>
+                    <p>World-class precision engineering combined with the latest technology to ensure every ride is
+                        smooth, powerful, and safe.</p>
+                </div>
+                <div class="about-feature">
+                    <h3>Iconic Design</h3>
+                    <p>A signature silhouette that blends timeless classic aesthetics with modern performance
+                        requirements.</p>
+                </div>
+                <div class="about-feature">
+                    <h3>Racing Pedigree</h3>
+                    <p>Official engine supplier to the Moto2™ World Championship, bringing racetrack technology to the
+                        street.</p>
+                </div>
+                <div class="about-feature">
+                    <h3>Global Community</h3>
+                    <p>Thousands of riders worldwide sharing the same "For The Ride" spirit through events and local
+                        clubs.</p>
+                </div>
+            </div>
+        </article>
+
+        <article id="showroom" class="contact-section">
+            <div class="section-intro">
+                <h2>Our Showrooms</h2>
+                <hr>
+            </div>
+            <p style="text-align: center; margin-bottom: 2rem; color: #444;">Visit one of our authorized Triumph dealerships in Hyderabad to experience the ride.</p>
+
+            <div class="about-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div class="about-feature" style="background: #fdfdfd; padding: 1.5rem; border: 1px solid #eee; border-radius: 4px;">
+                    <h3>Banjara Hills (Flagship)</h3>
+                    <p style="margin-top: 0.5rem; font-weight: bold; color: #333;">Triumph Banjara Hills</p>
+                    <p>Road No. 12, NBT Nagar,<br>Banjara Hills, Hyderabad, Telangana 500034</p>
+                    <p style="margin-top: 0.5rem; color: var(--primary-red); font-weight: bold;">040-2337 4555</p>
+                </div>
+                <div class="about-feature" style="background: #fdfdfd; padding: 1.5rem; border: 1px solid #eee; border-radius: 4px;">
+                    <h3>LB Nagar</h3>
+                    <p style="margin-top: 0.5rem; font-weight: bold; color: #333;">Triumph LB Nagar</p>
+                    <p>Beside Kamineni Hospitals,<br>LB Nagar, Hyderabad, Telangana 500074</p>
+                    <p style="margin-top: 0.5rem; color: var(--primary-red); font-weight: bold;">040-2412 8899</p>
+                </div>
+                <div class="about-feature" style="background: #fdfdfd; padding: 1.5rem; border: 1px solid #eee; border-radius: 4px;">
+                    <h3>Kokapet</h3>
+                    <p style="margin-top: 0.5rem; font-weight: bold; color: #333;">Triumph Kokapet</p>
+                    <p>Neopolis Road, Golden Mile,<br>Kokapet, Hyderabad, Telangana 500075</p>
+                    <p style="margin-top: 0.5rem; color: var(--primary-red); font-weight: bold;">040-2933 6777</p>
+                </div>
+            </div>
+        </article>
+
+        <article id="contact" class="contact-section">
+            <div class="section-intro">
+                <h2>Contact Us</h2>
+                <hr>
+            </div>
+            <p style="text-align: center; margin-bottom: 2rem; color: #444;">Have a question about our models or looking to book a test ride? Get in touch with us.</p>
+            
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <h4>Main Showroom</h4>
+                        <p>Road No. 12, NBT Nagar<br>Banjara Hills, Hyderabad 500034</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Phone Number</h4>
+                        <p>+91 98765 43210<br>040-2337 4555</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Email Address</h4>
+                        <p>hello@triumph-hyderabad.in<br>sales@triumph-hyderabad.in</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Business Hours</h4>
+                        <p>Mon - Fri: 9:00 AM - 7:00 PM<br>Saturday: 10:00 AM - 5:00 PM<br>Sunday: Closed</p>
+                    </div>
+                </div>
+
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="How can we help you?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Send Message</button>
+                    <div id="successMessage" style="display: none; background-color: #d4edda; color: #155724; padding: 12px; border-radius: 4px; border: 1px solid #c3e6cb; text-align: center; margin-top: 10px; font-weight: bold;">
+                        Message Sent Successfully!
+                    </div>
+                </form>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevents the form from refreshing the page
+            
+            // Show the success message banner
+            const successMsg = document.getElementById('successMessage');
+            successMsg.style.display = 'block';
+            
+            // Clear the form fields
+            this.reset();
+            
+            // Optional: Hide the message banner after 4 seconds
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 4000);
+        });
+    </script>
+</body>
+
+</html>
